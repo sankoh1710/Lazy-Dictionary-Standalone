@@ -198,42 +198,6 @@ function App() {
                 </div>
               </div>
 
-              <div className="border-t border-border/60 pt-10">
-                <p className="text-xs font-semibold text-muted-foreground uppercase tracking-widest mb-6">
-                  Key Rules
-                </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-                  <Rule original="ph" lazy="f" example="phone → fon" />
-                  <Rule original="ck" lazy="k" example="back → bak" />
-                  <Rule
-                    original="c (before e/i/y)"
-                    lazy="s"
-                    example="city → siti"
-                  />
-                  <Rule original="c (other)" lazy="k" example="cat → kat" />
-                  <Rule original="qu" lazy="kw" example="queen → kween" />
-                  <Rule original="x" lazy="ks" example="fox → foks" />
-                  <Rule
-                    original="gh (silent)"
-                    lazy="drop"
-                    example="night → nyt"
-                  />
-                  <Rule original="kn" lazy="n" example="knife → nyf" />
-                  <Rule original="wr" lazy="r" example="write → ryt" />
-                  <Rule original="wh" lazy="w" example="where → wer" />
-                  <Rule original="tion" lazy="shon" example="nation → nashon" />
-                  <Rule
-                    original="ough"
-                    lazy="oo/uf/ot"
-                    example="through → throo"
-                  />
-                  <Rule
-                    original="double letters"
-                    lazy="single"
-                    example="butter → buter"
-                  />
-                </div>
-              </div>
             </CardContent>
           </Card>
         </section>
@@ -308,26 +272,6 @@ function ResultField({
   );
 }
 
-function Rule({
-  original,
-  lazy,
-  example,
-}: {
-  original: string;
-  lazy: string;
-  example: string;
-}) {
-  return (
-    <div className="flex flex-col gap-2 p-4 rounded-xl bg-card border border-border/50 shadow-sm hover:border-primary/30 transition-colors">
-      <div className="flex items-center gap-3">
-        <span className="font-semibold text-foreground">{original}</span>
-        <ArrowRight className="h-3.5 w-3.5 text-muted-foreground/50" />
-        <span className="font-bold text-primary">{lazy}</span>
-      </div>
-      <div className="text-sm text-muted-foreground font-medium">{example}</div>
-    </div>
-  );
-}
 
 export default App;
 
