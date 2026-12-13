@@ -6,6 +6,28 @@ import { toLazy } from "./lib/lazySpell";
 import { SpellingSuggestion } from "./components/SpellingSuggestion";
 import { lookupWord, dictionary, DictionaryEntry } from "./data/dictionary";
 
+// Normalized edit distance: prioritize visually striking spelling changes.
+function spellingDistance({ word, lazy }: DictionaryEntry): number {
+  const a = word.toLowerCase();
+  const b = lazy.toLowerCase();
+  let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const next = [i];
+    for (let j = 1; j <= b.length; j++) {
+      next[j] = Math.min(next[j - 1] + 1, row[j] + 1,
+        row[j - 1] + Number(a[i - 1] !== b[j - 1]));
+    }
+    row = next;
+  }
+  return row[b.length] / Math.max(a.length, b.length, 1);
+}
+
+// Sort a copy, leaving the underlying dictionary and lookup behavior intact.
+const browseWords = dictionary
+  .map((entry) => ({ entry, distance: spellingDistance(entry) }))
+  .sort((a, b) => b.distance - a.distance)
+  .map(({ entry }) => entry);
+
 // Randomly sample n words from the dictionary
 function sampleWords(n: number): string[] {
   const shuffled = [...dictionary].sort(() => Math.random() - 0.5);
@@ -156,7 +178,7 @@ function App() {
             </h2>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2">
-            {dictionary.map((entry) => (
+            {browseWords.map((entry) => (
               <a
                 key={entry.word}
                 href={`/word/${encodeURIComponent(entry.word)}`}
