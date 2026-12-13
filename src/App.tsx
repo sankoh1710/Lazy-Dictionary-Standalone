@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
-import { Search, ArrowRight, BookOpen, Info, Wand2 } from "lucide-react";
+import { Search, ArrowRight, Wand2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { toLazy } from "./lib/lazySpell";
 import { SpellingSuggestion } from "./components/SpellingSuggestion";
 import { lookupWord, dictionary, DictionaryEntry } from "./data/dictionary";
@@ -112,8 +112,8 @@ function App() {
         </section>
 
         {/* Result Area — full width of max-w-4xl, not constrained by max-w-2xl */}
-        <section className="w-full min-h-[200px] flex flex-col justify-center">
-          {searched && result && (
+        {searched && result && (
+          <section className="w-full flex flex-col justify-center">
             <div className="animate-in fade-in slide-in-from-bottom-8 duration-500 ease-out flex flex-col gap-3">
               {result.isAlgorithmic && (
                 <div className="flex items-center gap-2 px-1">
@@ -141,66 +141,8 @@ function App() {
                 </div>
               </Card>
             </div>
-          )}
-        </section>
-
-        {/* Visitors can suggest an alternative spelling. */}
-        <SpellingSuggestion />
-
-        {/* The Lazy Alphabet */}
-        <section className="mt-8 flex flex-col gap-6 animate-in fade-in duration-1000 delay-300 fill-mode-both">
-          <div className="flex items-center gap-3 ml-2">
-            <BookOpen className="h-6 w-6 text-primary" />
-            <h2 className="text-2xl font-semibold tracking-tight text-foreground">
-              The Lazy Alphabet
-            </h2>
-          </div>
-
-          <Card className="bg-secondary/20 border-border/60 rounded-2xl overflow-hidden shadow-sm">
-            <CardContent className="p-8 sm:p-10 flex flex-col gap-12">
-              <div className="flex flex-col gap-8">
-                <div>
-                  <p className="text-xs font-semibold text-muted-foreground uppercase tracking-widest mb-4">
-                    Standard
-                  </p>
-                  <div className="flex flex-wrap gap-x-4 gap-y-3 text-xl sm:text-2xl font-medium text-foreground/40">
-                    {"A B C D E F G H I J K L M N O P Q R S T U V W X Y Z"
-                      .split(" ")
-                      .map((l) => (
-                        <span key={`std-${l}`} className="px-1">
-                          {l}
-                        </span>
-                      ))}
-                  </div>
-                </div>
-                <div>
-                  <p className="text-xs font-semibold text-muted-foreground uppercase tracking-widest mb-4">
-                    Lazy
-                  </p>
-                  <div className="flex flex-wrap gap-x-4 gap-y-3 text-xl sm:text-2xl font-medium text-foreground">
-                    {"A B D E F G H I J K L M N O P R S SH T TH U V W Y Z CH NG ZH"
-                      .split(" ")
-                      .map((l) => (
-                        <span key={`lazy-${l}`} className="px-1">
-                          {l}
-                        </span>
-                      ))}
-                  </div>
-                </div>
-                <div className="mt-2 flex items-start gap-2 text-sm text-muted-foreground bg-background/50 p-4 rounded-lg border border-border/40 inline-flex">
-                  <Info className="h-4 w-4 mt-0.5 shrink-0" />
-                  <p>
-                    Note: <strong>C</strong>, <strong>Q</strong>, and{" "}
-                    <strong>X</strong> are not used. Their sounds are covered by{" "}
-                    <strong>K</strong>, <strong>S</strong>, <strong>KW</strong>,
-                    and <strong>Z</strong>.
-                  </p>
-                </div>
-              </div>
-
-            </CardContent>
-          </Card>
-        </section>
+          </section>
+        )}
 
         {/* Browse all words — rendered server-side so all 200+ entries are
             visible to Googlebot and other crawlers without JS interaction. */}
@@ -230,6 +172,8 @@ function App() {
             ))}
           </div>
         </section>
+        {/* Visitors can suggest an alternative spelling. */}
+        <SpellingSuggestion />
       </main>
 
       <footer className="w-full py-8 text-center text-sm font-medium text-muted-foreground/60 border-t border-border/40">
